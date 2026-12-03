@@ -229,3 +229,18 @@
 @media (prefers-reduced-motion:reduce){
     .viewer-carousel--gateway .viewer-carousel-button{transition:none;}
 }
+
+/* Gallery videos use the full reading area, without the decorative thumbnail frame. */
+.viewer-stage--watch{min-height:0;}
+.viewer-stage--watch .viewer-carousel--gateway{width:min(100%,1400px);}
+.viewer-stage--watch .viewer-content{width:calc(100% - 112px);margin-inline:auto;}
+.viewer-stage--watch .viewer-content>video{aspect-ratio:16/9;object-fit:contain;max-height:75dvh;}
+.viewer-video-toolbar{width:min(100%,1400px);margin-inline:auto;justify-content:center;}
+.viewer-stage--watch video:fullscreen{width:100%;height:100%;max-width:none;max-height:none;object-fit:contain;}
+@media(max-width:600px){
+    .viewer-stage--watch .viewer-content{width:100%;}
+    .viewer-stage--watch .viewer-carousel--gateway{display:grid;grid-template-columns:1fr 1fr;row-gap:.45rem;}
+    .viewer-stage--watch .viewer-content{grid-column:1 / -1;grid-row:1;}
+    .viewer-stage--watch .viewer-carousel-button{grid-row:2;position:static;transform:none;margin-inline:.25rem;}
+    .viewer-stage--watch .viewer-carousel-button--next{justify-self:end;}
+}

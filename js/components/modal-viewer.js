@@ -66,7 +66,9 @@
       youtubeId,
       type: youtubeId ? "youtube" : (node.dataset.viewerType || inferType(src)),
       title: node.dataset.viewerTitle || node.getAttribute("aria-label") || "Expanded media",
-      frame: node.dataset.viewerFrame || ""
+      frame: node.dataset.viewerFrame || "",
+      watch: node.dataset.viewerWatch || "",
+      poster: node.dataset.viewerPoster || ""
     };
   }
 
@@ -83,10 +85,10 @@
     const mediaMarkup = item.type === "youtube"
       ? "<iframe src=\"https://www.youtube-nocookie.com/embed/" + escapeAttribute(item.youtubeId) + "?autoplay=1\" title=\"" + escapeAttribute(item.title) + "\" allow=\"autoplay; encrypted-media; picture-in-picture\" allowfullscreen></iframe>"
       : item.type === "video"
-        ? "<video src=\"" + escapeAttribute(item.src) + "\" controls autoplay playsinline></video>"
+        ? "<video src=\"" + escapeAttribute(item.src) + "\" controls autoplay playsinline" + (item.poster ? " poster=\"" + escapeAttribute(item.poster) + "\"" : "") + "></video>"
         : createZoomImageMarkup(item.src, item.title);
 
-    const displayedMedia = item.frame
+    const displayedMedia = item.frame && !item.watch
       ? "<div class=\"viewer-framed-media\"><div class=\"viewer-framed-stage\"><div class=\"viewer-framed-content" + (item.type === "youtube" || item.type === "video" ? " viewer-framed-content--video" : "") + "\">" + mediaMarkup + "</div><img class=\"viewer-media-frame\" src=\"" + escapeAttribute(item.frame) + "\" alt=\"\" aria-hidden=\"true\"></div></div>"
       : mediaMarkup;
 
@@ -100,7 +102,13 @@
       ? `<div class="${carouselClass}">${previousButton}<div class="viewer-content">${displayedMedia}</div>${nextButton}</div>`
       : "<div class=\"viewer-content\">" + displayedMedia + "</div>";
 
-    stage.innerHTML = "<section class=\"viewer-stage\" aria-label=\"" + escapeAttribute(item.title) + "\">" + viewerBody + "</section>";
+    const videoToolbar = item.watch ? `<div class="watch-toolbar viewer-video-toolbar" data-video-actions>
+      ${item.type === "video" ? '<button class="watch-action" type="button" data-video-fullscreen hidden>Fullscreen</button>' : ""}
+      <a class="watch-action" data-video-share href="${escapeAttribute(item.watch)}" aria-label="Share ${escapeAttribute(item.title)}" data-video-title="${escapeAttribute(item.title)}">Share</a>
+      <span class="video-share-status" data-video-status role="status"></span>
+    </div>` : "";
+    stage.innerHTML = "<section class=\"viewer-stage" + (item.watch ? " viewer-stage--watch" : "") + "\" aria-label=\"" + escapeAttribute(item.title) + "\">" + viewerBody + videoToolbar + "</section>";
+    if (item.watch) document.dispatchEvent(new Event("talvaren:videoopened"));
     stage.classList.add("viewer-stage-active");
     document.body.classList.remove("portal-landing-active", "talvaren-section-active");
     document.querySelector("#contentStage")?.focus({ preventScroll: true });
