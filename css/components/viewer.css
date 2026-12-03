@@ -209,3 +209,23 @@
     .viewer-carousel-button--prev{left:6px;}
     .viewer-carousel-button--next{right:6px;}
 }
+
+/* Keep Gateway controls beside the framed media, not over the site navigation. */
+.viewer-carousel--gateway{
+    width:min(100%,1152px);
+    margin-inline:auto;
+}
+.viewer-carousel--gateway .viewer-carousel-button{
+    position:absolute;
+    top:48%;
+    width:clamp(44px,4vw,58px);
+    height:clamp(44px,4vw,58px);
+    font-size:clamp(1.9rem,3vw,2.7rem);
+    touch-action:manipulation;
+}
+.viewer-carousel--gateway .viewer-carousel-button--prev{left:clamp(3px,1%,14px);}
+.viewer-carousel--gateway .viewer-carousel-button--next{right:clamp(3px,1%,14px);}
+
+@media (prefers-reduced-motion:reduce){
+    .viewer-carousel--gateway .viewer-carousel-button{transition:none;}
+}

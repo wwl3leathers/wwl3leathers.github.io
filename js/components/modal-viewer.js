@@ -1,17 +1,19 @@
 "use strict";
 
 (() => {
-  const artworkCarouselState = { items: [], index: -1 };
+  const viewerSelector = "[data-viewer-src], [data-viewer-youtube]";
+  const carouselState = { items: [], index: -1, kind: "" };
 
   document.addEventListener("click", event => {
     const navigation = event.target.closest("[data-viewer-prev], [data-viewer-next]");
-    if (navigation && artworkCarouselState.items.length > 1) {
+    if (navigation && carouselState.items.length > 1) {
       event.preventDefault();
-      navigateArtwork(navigation.dataset.viewerNext ? 1 : -1);
+      const direction = navigation.hasAttribute("data-viewer-next") ? 1 : -1;
+      navigateCarousel(direction, direction);
       return;
     }
 
-    const trigger = event.target.closest("[data-viewer-src], [data-viewer-youtube]");
+    const trigger = event.target.closest(viewerSelector);
     if (!trigger) return;
 
     const stage = document.querySelector("#dynamicContent");
@@ -26,26 +28,32 @@
   });
 
   document.addEventListener("keydown", event => {
-    if (artworkCarouselState.items.length < 2) return;
-    if (event.key === "ArrowLeft") {
-      event.preventDefault();
-      navigateArtwork(-1);
-    }
-    if (event.key === "ArrowRight") {
-      event.preventDefault();
-      navigateArtwork(1);
-    }
+    const stage = document.querySelector("#contentStage");
+    if (carouselState.items.length < 2 || !stage || !stage.contains(event.target)
+        || event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey
+        || event.target.closest?.("input, select, textarea, [contenteditable], video, iframe")) return;
+
+    const direction = event.key === "ArrowLeft" ? -1 : event.key === "ArrowRight" ? 1 : 0;
+    if (!direction) return;
+    event.preventDefault();
+    const focusedArrow = event.target.closest?.("[data-viewer-prev], [data-viewer-next]");
+    const focusDirection = focusedArrow ? (focusedArrow.hasAttribute("data-viewer-next") ? 1 : -1) : 0;
+    navigateCarousel(direction, focusDirection);
   });
 
   document.addEventListener("talvaren:contentloaded", clearViewerState);
 
   function openViewer(trigger, stage) {
-    const gallery = trigger.closest(".artwork-grid");
-    artworkCarouselState.items = gallery
-      ? [...gallery.querySelectorAll("[data-viewer-src], [data-viewer-youtube]")].map(describeViewerItem)
+    const gallery = trigger.closest("[data-viewer-gallery], .artwork-grid");
+    carouselState.kind = gallery ? (gallery.dataset.viewerGallery || "artwork") : "";
+    carouselState.items = gallery
+      ? [...gallery.querySelectorAll(viewerSelector)]
+          .filter(node => !node.disabled && !node.closest(".media-slot"))
+          .map(describeViewerItem)
+          .filter(item => item.src || item.youtubeId)
       : [];
-    artworkCarouselState.index = artworkCarouselState.items.findIndex(item => item.node === trigger);
-    if (artworkCarouselState.index < 0) artworkCarouselState.index = 0;
+    carouselState.index = carouselState.items.findIndex(item => item.node === trigger);
+    if (carouselState.index < 0) carouselState.items = [];
     renderViewer(stage, describeViewerItem(trigger));
   }
 
@@ -62,12 +70,13 @@
     };
   }
 
-  function navigateArtwork(direction) {
+  function navigateCarousel(direction, focusDirection = 0) {
     const stage = document.querySelector("#dynamicContent");
-    if (!stage || artworkCarouselState.items.length < 2) return;
-    const total = artworkCarouselState.items.length;
-    artworkCarouselState.index = (artworkCarouselState.index + direction + total) % total;
-    renderViewer(stage, artworkCarouselState.items[artworkCarouselState.index]);
+    if (!stage || carouselState.items.length < 2) return;
+    const total = carouselState.items.length;
+    carouselState.index = (carouselState.index + direction + total) % total;
+    renderViewer(stage, carouselState.items[carouselState.index]);
+    if (focusDirection) stage.querySelector(focusDirection > 0 ? "[data-viewer-next]" : "[data-viewer-prev]")?.focus({ preventScroll: true });
   }
 
   function renderViewer(stage, item) {
@@ -81,11 +90,14 @@
       ? "<div class=\"viewer-framed-media\"><div class=\"viewer-framed-stage\"><div class=\"viewer-framed-content" + (item.type === "youtube" || item.type === "video" ? " viewer-framed-content--video" : "") + "\">" + mediaMarkup + "</div><img class=\"viewer-media-frame\" src=\"" + escapeAttribute(item.frame) + "\" alt=\"\" aria-hidden=\"true\"></div></div>"
       : mediaMarkup;
 
-    const hasCarousel = artworkCarouselState.items.length > 1;
-    const previousButton = hasCarousel ? "<button class=\"viewer-carousel-button viewer-carousel-button--prev\" type=\"button\" data-viewer-prev aria-label=\"Previous artwork\">‹</button>" : "";
-    const nextButton = hasCarousel ? "<button class=\"viewer-carousel-button viewer-carousel-button--next\" type=\"button\" data-viewer-next aria-label=\"Next artwork\">›</button>" : "";
+    const hasCarousel = carouselState.items.length > 1;
+    const gatewayGallery = carouselState.kind === "image" || carouselState.kind === "video";
+    const label = gatewayGallery ? carouselState.kind : "artwork";
+    const carouselClass = gatewayGallery ? "viewer-carousel viewer-carousel--gateway" : "viewer-carousel";
+    const previousButton = hasCarousel ? `<button class="viewer-carousel-button viewer-carousel-button--prev" type="button" data-viewer-prev aria-label="Previous ${label}">‹</button>` : "";
+    const nextButton = hasCarousel ? `<button class="viewer-carousel-button viewer-carousel-button--next" type="button" data-viewer-next aria-label="Next ${label}">›</button>` : "";
     const viewerBody = hasCarousel
-      ? "<div class=\"viewer-carousel\">" + previousButton + "<div class=\"viewer-content\">" + displayedMedia + "</div>" + nextButton + "</div>"
+      ? `<div class="${carouselClass}">${previousButton}<div class="viewer-content">${displayedMedia}</div>${nextButton}</div>`
       : "<div class=\"viewer-content\">" + displayedMedia + "</div>";
 
     stage.innerHTML = "<section class=\"viewer-stage\" aria-label=\"" + escapeAttribute(item.title) + "\">" + viewerBody + "</section>";
@@ -280,8 +292,9 @@
   }
 
   function clearViewerState() {
-    artworkCarouselState.items = [];
-    artworkCarouselState.index = -1;
+    carouselState.items = [];
+    carouselState.index = -1;
+    carouselState.kind = "";
     document.querySelector("#dynamicContent")?.classList.remove("viewer-stage-active");
   }
 
