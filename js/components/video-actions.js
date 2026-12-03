@@ -6,11 +6,12 @@
     if (region) region.textContent = message;
   };
 
+  let expanded;
+
   function revealFullscreen() {
     for (const button of document.querySelectorAll("[data-video-fullscreen]")) {
       const video = findVideo(button);
-      button.hidden = !video || !(typeof video.webkitEnterFullscreen === "function" ||
-        (document.fullscreenEnabled && typeof video.requestFullscreen === "function"));
+      button.hidden = !video;
     }
   }
 
@@ -18,6 +19,42 @@
     return button.closest(".viewer-stage, .watch-shell")?.querySelector("video");
   }
 
+  function closeExpanded(restoreFocus = true) {
+    if (!expanded) return;
+    const {player, closeButton, opener} = expanded;
+    expanded = null;
+    if (player.hasAttribute("popover") && typeof player.hidePopover === "function") player.hidePopover();
+    player.removeAttribute("popover");
+    player.classList.remove("video-fill");
+    closeButton.remove();
+    if (restoreFocus && opener.isConnected) opener.focus({preventScroll:true});
+  }
+
+  function expandInPage(video, opener) {
+    closeExpanded(false);
+    const player = video.parentElement;
+    const closeButton = document.createElement("button");
+    closeButton.className = "watch-action video-fill-close";
+    closeButton.type = "button";
+    closeButton.textContent = "Exit fullscreen";
+    closeButton.addEventListener("click", () => closeExpanded());
+    player.append(closeButton);
+    player.classList.add("video-fill");
+    expanded = {player, closeButton, opener};
+    if (typeof player.showPopover === "function") {
+      player.setAttribute("popover", "manual");
+      try { player.showPopover(); } catch { player.removeAttribute("popover"); }
+    }
+    closeButton.focus({preventScroll:true});
+  }
+
+  document.addEventListener("keydown", event => {
+    if (!expanded || event.key !== "Escape") return;
+    event.preventDefault();
+    closeExpanded();
+  });
+
+  document.addEventListener("talvaren:contentloaded", () => closeExpanded(false));
   document.addEventListener("DOMContentLoaded", revealFullscreen);
   document.addEventListener("talvaren:videoopened", revealFullscreen);
 
@@ -26,16 +63,13 @@
     if (fullscreen) {
       const video = findVideo(fullscreen);
       if (!video) return;
-      try {
-        if (document.fullscreenEnabled && typeof video.requestFullscreen === "function") {
-          await video.requestFullscreen();
-        } else if (typeof video.webkitEnterFullscreen === "function") {
-          video.webkitEnterFullscreen();
-        }
-        status(fullscreen, "");
-      } catch {
-        status(fullscreen, "Use the fullscreen control on the video.");
+      if (document.fullscreenEnabled && typeof video.requestFullscreen === "function") {
+        try { await video.requestFullscreen(); return; } catch { /* Try the native iOS player or fill this viewport. */ }
       }
+      if (typeof video.webkitEnterFullscreen === "function") {
+        try { video.webkitEnterFullscreen(); return; } catch { /* Metadata or native fullscreen can be unavailable. */ }
+      }
+      expandInPage(video, fullscreen);
       return;
     }
 
