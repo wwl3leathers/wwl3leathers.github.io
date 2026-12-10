@@ -29,10 +29,6 @@
       }
     }
 
-    if (event.target.closest("[data-placeholder-download]")) {
-      const status = document.getElementById("download-status");
-      if (status) status.textContent = "Downloads are not available yet. No agreement has been recorded.";
-    }
   });
 
   document.addEventListener("close", event => {
