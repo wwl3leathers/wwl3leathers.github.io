@@ -21,14 +21,14 @@
 <article class="page-document release-document controls-document">
 <div class="page-section-header"><h1>Controls &amp; Key Bindings</h1><span class="status-chip">Player guide</span></div>
 <p class="page-lede">Find your footing before you set out.</p>
-<p>This guide covers the current development controls for Talvaren, from your first steps to combat, conversation and life at sea. Older builds may not have the latest bindings.</p>
+<p>These are the current default controls for Talvaren. If you’ve changed your keys, check your own bindings in the game.</p>
 <figure class="controls-art">
 <a href="images/branding/Talvaren_Keyboard.PNG" aria-label="Open the Talvaren keyboard and mouse illustration at full size">
 <img src="images/branding/Talvaren_Keyboard.PNG" width="1774" height="887" fetchpriority="high" decoding="async" alt="Talvaren keyboard and mouse with three Stitchlings and a Breath of Talvaren. W, A, S, D, the top-row keys 1 through 6, H, Enter and Esc glow gold. The mouse labels LMB, RMB, MMB, scroll and four optional side buttons.">
 </a>
 <figcaption>The highlights show some of the controls. Use the guide below for the current bindings and how to change them. Select the image to view it at full size.</figcaption>
 </figure>
-<p class="controls-updated">Last updated: <time datetime="2026-12-03">December 3, 2026</time>.</p>
+<p class="controls-updated">Last updated: <time datetime="2026-12-10">December 10, 2026</time>.</p>
 <nav class="controls-jump-links" aria-label="Controls sections">
 <a href="html/talvaren/controls.html#fixed-keys">Fixed keys</a>
 <a href="html/talvaren/controls.html#movement-camera">Movement &amp; camera</a>
@@ -41,8 +41,8 @@
 <h2 id="fixed-title">Fixed keys</h2>
 <p><kbd>H</kbd>, <kbd>Enter</kbd> (including <kbd>Numpad Enter</kbd>) and <kbd>Esc</kbd> are fixed. These keys cannot be reassigned.</p>
 <dl class="controls-list">
-<div><dt><kbd>H</kbd></dt><dd><strong>Hello.</strong> Greet in Local chat. A supported target can be greeted by name. To use an available trainer or vendor service, select that NPC and greet them from within 2 m.</dd></div>
-<div><dt><kbd>Enter</kbd> / <kbd>Numpad Enter</kbd></dt><dd><strong>Local chat.</strong> In the current development version, select Local and press Enter to type. Press Enter again to send the message to players nearby. Older test downloads may differ.</dd></div>
+<div><dt><kbd>H</kbd></dt><dd><strong>Hello.</strong> Greet in Local chat. A supported target can be greeted by name. To use a trainer or vendor service, select the NPC and press <kbd>H</kbd> within 2 m. Blue at the Bank of Talvaren is the exception: greet him within 3 m.</dd></div>
+<div><dt><kbd>Enter</kbd> / <kbd>Numpad Enter</kbd></dt><dd><strong>Chat.</strong> Press Enter to type in the selected chat tab. To send a message, select Local and press Enter again. Only Local sends typed messages right now.</dd></div>
 <div><dt><kbd>Esc</kbd></dt><dd><strong>Menu and cancel.</strong> Open the menu, release the pointer or cancel the current interaction, depending on context.</dd></div>
 </dl>
 </section>
@@ -70,7 +70,7 @@
 <div><dt><kbd>E</kbd></dt><dd>Use a supported world interaction.</dd></div>
 <div><dt><kbd>F</kbd></dt><dd>Take or leave the helm or a cannon. Follow the station prompt.</dd></div>
 <div><dt><kbd>Tab</kbd></dt><dd>Cycle eligible combat targets, starting with the nearest.</dd></div>
-<div><dt><kbd>C</kbd></dt><dd><strong>Consider.</strong> Select an NPC, creature or enemy ship, then press C (the default binding). The result appears in your Local chat, visible only to you.</dd></div>
+<div><dt><kbd>K</kbd></dt><dd><strong>Consider.</strong> Select an NPC, creature or enemy ship, then press <kbd>K</kbd>. Only you see the result in Local chat.</dd></div>
 <div><dt><kbd>1</kbd></dt><dd>Primary action slot 1, normally Auto Attack.</dd></div>
 <div><dt><kbd>2</kbd> <kbd>3</kbd> <kbd>4</kbd> <kbd>5</kbd></dt><dd>Primary action slots 2–5, used for your class rotation.</dd></div>
 <div><dt><kbd>6</kbd></dt><dd>Primary action slot 6, used for the ranged-action position.</dd></div>
@@ -78,7 +78,7 @@
 <div><dt>Click <kbd>RMB</kbd></dt><dd>Select an eligible visible target and try to start Auto Attack. Holding to steer or aim, dragging and station controls do not start a character attack.</dd></div>
 <div><dt><kbd>Z</kbd></dt><dd>Show or hide your equipped weapon without unequipping it. Accepted attacks draw it automatically.</dd></div>
 <div><dt>Hold <kbd>MMB</kbd></dt><dd>Block.</dd></div>
-<div><dt>Double-tap <kbd>W</kbd>, <kbd>A</kbd>, <kbd>S</kbd> or <kbd>D</kbd></dt><dd><strong>Dodge.</strong> In the current development version, tap the same movement key twice to dodge 4 m in that direction. You can also use a separate configurable Dodge binding with a movement direction. Older test downloads may differ.</dd></div>
+<div><dt>Double-tap <kbd>W</kbd>, <kbd>A</kbd>, <kbd>S</kbd> or <kbd>D</kbd></dt><dd><strong>Dodge.</strong> Tap the same movement key twice to dodge 4 m in that direction. You can also hold a direction and press <kbd>Left Alt</kbd>, the default alternate Dodge binding.</dd></div>
 </dl>
 <div class="controls-note">
 <p><strong>Follow the action shown on your hotbar.</strong> Your class, equipment and activity shape the actions on your hotbar.</p>
@@ -88,8 +88,9 @@
 <section class="controls-section" id="windows" aria-labelledby="windows-title">
 <h2 id="windows-title">Windows</h2>
 <dl class="controls-list">
-<div><dt><kbd>J</kbd></dt><dd>Open / close the Journal.</dd></div>
-<div><dt><kbd>I</kbd></dt><dd>Open / close your Inventory.</dd></div>
+<div><dt><kbd>J</kbd></dt><dd>Open the Journal to Notes, or close the Journal if it’s already open.</dd></div>
+<div><dt><kbd>C</kbd></dt><dd>Open / close the Character sheet.</dd></div>
+<div><dt><kbd>B</kbd></dt><dd>Open / close your Backpack and Loot Sack. Laborers have a Tater Sac instead of a Loot Sack.</dd></div>
 <div><dt><kbd>F12</kbd></dt><dd>Hide or restore the HUD. F12 is the current default and can be reassigned.</dd></div>
 </dl>
 </section>
@@ -99,12 +100,13 @@
 <ul>
 <li>WASD and the top-row 1–6 keys are remappable defaults.</li>
 <li>H, Enter, Numpad Enter and Esc remain reserved.</li>
-<li>If you already assigned C to another action, your assignment is kept. Check the Consider binding in Keybindings.</li>
+<li>Existing custom bindings are kept. Check Keybindings if a key behaves differently from this guide.</li>
 <li>Keep every action within reach. If you move a binding to another action, give the displaced action a new binding before choosing Apply.</li>
 <li>Your keybinding profile is saved on this device.</li>
 <li>You can assign actions to the left, right and middle mouse buttons, plus Mouse Back and Mouse Forward.</li>
 </ul>
 </section>
+<p><strong>Stuck?</strong> Type <code>/stuck</code> in Local chat or use it from the Journal’s macro book. It looks for safe ground nearby on the same floor and won’t move you if there’s no clear spot.</p>
 <p><a href="html/talvaren/player-information.html">Continue to Player Information</a> for availability, computer requirements and content information.</p>
 </article>
 <footer class="release-footer"><nav class="release-policy-links" aria-label="Player information and policies"><a href="html/talvaren/player-information.html">Player Information</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms &amp; Community Rules</a></nav></footer>
