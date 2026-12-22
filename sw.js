@@ -2,13 +2,13 @@
 const BASE_URL = new URL("./", self.location.href);
 const SCOPE_KEY = new URL(self.registration.scope).pathname.replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "") || "root";
 const CACHE_PREFIX = `talvaren-studios-${SCOPE_KEY}-`;
-const CACHE_NAME = `${CACHE_PREFIX}r55`;
+const CACHE_NAME = `${CACHE_PREFIX}r56`;
 const scopedUrl = path => new URL(path, BASE_URL).href;
 const CORE = [
   "", "index.html", "404.html", "manifest.webmanifest",
-  "css/editorial.css?v=20261222-1", "css/base.css?v=20260821-1", "css/shell.css", "css/responsive.css?v=20260814-1",
+  "css/editorial.css?v=20261222-2", "css/base.css?v=20260821-1", "css/shell.css", "css/responsive.css?v=20260814-1",
   "css/components/navigation.css", "css/components/documents.css?v=20260814-1", "css/components/media.css", "css/components/viewer.css",
-  "js/navigation.js?v=20261222-1", "js/site-shell.js?v=20261110-1", "js/components/modal-viewer.js",
+  "js/navigation.js?v=20261222-2", "js/site-shell.js?v=20261110-1", "js/components/modal-viewer.js",
   "data/navigation.json", "css/pages/enter-talvaren.css?v=20261110-1", "css/pages/enter-talvaren.css?v=20261110-2", "js/pages/enter-talvaren.js?v=20261110-1",
   "html/talvaren/controls.html", "css/pages/controls.css?v=20261110-1",
   "html/talvaren/enter-talvaren.html", "html/talvaren/player-information.html", "html/talvaren/download-install.html", "privacy.html", "terms.html",

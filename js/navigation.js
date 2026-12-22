@@ -131,6 +131,7 @@
         const jumpTarget = document.getElementById(jumpControl.dataset.jumpTarget);
         if (jumpTarget) {
           const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          if (jumpTarget.hasAttribute("tabindex")) jumpTarget.focus({ preventScroll: true });
           jumpTarget.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "start" });
         }
         return;
@@ -178,13 +179,17 @@
       await loadPortalLanding(portal);
     } else {
       renderPortalLanding(portal);
+      if (portal.id === "archives") {
+        elements.secondaryRail.hidden = true; elements.mobileSecondary.hidden = true;
+        document.body.classList.add("no-secondary-navigation");
+      }
       setMetadata("");
     }
     if (updateHistory) writeRoute();
   }
 
   function renderSecondaryNavigation(portal, items, title) {
-    items = items.filter(item => item.id !== "talvaren-founders-hall");
+    items = items.filter(item => item.id !== "talvaren-founders-hall" && item.id !== "community-portfolio");
     elements.secondaryTitle.textContent = portal.id === "talvaren" ? "The World" : title;
     elements.secondaryRail.hidden = false;
     elements.mobileSecondary.hidden = false;
@@ -300,7 +305,7 @@
     document.body.classList.add("portal-landing-active");
     document.body.classList.remove("talvaren-section-active","talvaren-about-active");
     elements.content.classList.remove("viewer-stage-active");
-    const menu = portal.items.filter(item => item.id !== "talvaren-founders-hall").map(item =>
+    const menu = portal.items.filter(item => item.id !== "talvaren-founders-hall" && item.id !== "community-portfolio").map(item =>
       '<a class="editorial-collection-link" href="/#portal=' + portal.id + '&amp;section=' + item.id + '" data-nav-target="' + portal.id + ':' + item.id + '">' + item.label + '</a>'
     ).join("");
     const archives = portal.id === "archives";

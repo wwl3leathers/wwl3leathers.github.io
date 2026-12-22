@@ -153,3 +153,14 @@ body.editorial-site,body.editorial-standalone{background:var(--editorial-ink);co
  .editorial-footer-inner{grid-template-columns:1fr 1fr}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.editorial-site *{transition:none!important}}
+
+/* Readable film index with direct section jumps; no media is hidden. */
+.editorial-site .talvaren-media-library .eyebrow{color:var(--editorial-gold)}
+.editorial-site .talvaren-media-library .editorial-video-copy strong,.editorial-site .talvaren-media-library .media-card-body strong{color:var(--editorial-light)}
+.editorial-site .talvaren-media-library .editorial-video-link:hover .editorial-video-copy strong{color:var(--editorial-gold)}
+.editorial-media-jumps{display:flex;flex-wrap:wrap;gap:.4rem 1.5rem;margin-top:1.2rem}
+.editorial-media-jumps button{font:600 .95rem/1.4 system-ui,sans-serif;background:none;border:0;color:var(--editorial-gold);text-decoration:underline;text-underline-offset:.25em;min-height:44px;padding:.45rem 0;cursor:pointer}
+.editorial-media-jumps button:focus-visible{outline:2px solid var(--editorial-gold);outline-offset:4px}
+.editorial-site .talvaren-media-library h2[id]{scroll-margin-top:7.5rem;color:var(--editorial-light)}
+.editorial-media-divider{margin:2rem 0 .25rem;font-weight:500}
+@media(max-width:520px){.editorial-media-jumps{gap:0 .9rem}.editorial-site .talvaren-media-library h2[id]{scroll-margin-top:10rem}}
