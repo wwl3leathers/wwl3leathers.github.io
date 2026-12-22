@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://talvarenstudios.com/</loc>
-    <lastmod>2026-08-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
@@ -22,4 +22,13 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
+  <url><loc>https://talvarenstudios.com/watch/cindevale/</loc></url>
+  <url><loc>https://talvarenstudios.com/watch/avenneris/</loc></url>
+  <url><loc>https://talvarenstudios.com/watch/corinvale/</loc></url>
+  <url><loc>https://talvarenstudios.com/watch/vinestrum/</loc></url>
+  <url><loc>https://talvarenstudios.com/watch/talvaren-adventure-and-combat/</loc></url>
+  <url><loc>https://talvarenstudios.com/watch/crescent-isle/</loc></url>
+  <url><loc>https://talvarenstudios.com/watch/talvaren-a-world-to-explore/</loc></url>
+  <url><loc>https://talvarenstudios.com/watch/fire-on-the-open-sea/</loc></url>
+  <url><loc>https://talvarenstudios.com/watch/teaser-trailer/</loc></url>
 </urlset>

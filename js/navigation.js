@@ -108,27 +108,20 @@
     state.homeContent = elements.content?.innerHTML || "";
   }
 
+  const primaryDestinations = [
+    {id:"about",label:"About Talvaren",href:"talvaren.html",portal:"talvaren"},
+    {id:"world",label:"World",href:"/#portal=talvaren&section=talvaren-places",target:"talvaren:talvaren-places"},
+    {id:"media",label:"Media",href:"/#portal=gateway&section=talvaren-media",target:"gateway:talvaren-media"},
+    {id:"archives",label:"Archives",href:"archives.html",portal:"archives"},
+    {id:"play",label:"Play",href:"/#portal=gateway&section=talvaren-enter",target:"gateway:talvaren-enter"}
+  ];
   function renderPrimaryNavigation() {
-    elements.primary.innerHTML = state.model.portals.map(primaryButton).join("");
-    elements.mobilePrimary.innerHTML = state.model.portals.map(mobilePrimaryButton).join("");
-  }
-
-  function portalHref(portalId) {
-    const hrefs = {
-      talvaren: "talvaren.html",
-      gateway: "#portal=gateway",
-      archives: "archives.html",
-      community: "#portal=community"
-    };
-    return hrefs[portalId] || "#";
-  }
-
-  function primaryButton(portal) {
-    return `<a class="primary-nav-button" href="${portalHref(portal.id)}" data-portal="${portal.id}" aria-label="${portal.label}"><span class="primary-nav-label">${portal.shortLabel}</span></a>`;
-  }
-
-  function mobilePrimaryButton(portal) {
-    return `<a class="mobile-primary-link" href="${portalHref(portal.id)}" data-portal="${portal.id}"><span>${portal.shortLabel}</span></a>`;
+    const controls = (cls) => primaryDestinations.map(d => {
+      const routing = d.target ? 'data-nav-target="' + d.target + '"' : 'data-portal="' + d.portal + '"';
+      return '<a class="' + cls + '" data-destination="' + d.id + '" href="' + d.href.replace(/&/g,"&amp;") + '" ' + routing + '><span class="primary-nav-label">' + d.label + '</span></a>';
+    }).join("");
+    elements.primary.innerHTML = controls("primary-nav-button");
+    elements.mobilePrimary.innerHTML = controls("mobile-primary-link");
   }
 
   function bindGlobalNavigation() {
@@ -170,6 +163,7 @@
     });
 
     window.addEventListener("popstate", restoreRoute);
+    window.addEventListener("hashchange", () => { const next = new URLSearchParams(location.hash.slice(1)); if ((next.get("portal") || "") !== state.portalId || (next.get("section") || "") !== state.itemId) restoreRoute(); });
   }
 
   async function openPortal(portalId, updateHistory = false) {
@@ -190,7 +184,8 @@
   }
 
   function renderSecondaryNavigation(portal, items, title) {
-    elements.secondaryTitle.textContent = title;
+    items = items.filter(item => item.id !== "talvaren-founders-hall");
+    elements.secondaryTitle.textContent = portal.id === "talvaren" ? "The World" : title;
     elements.secondaryRail.hidden = false;
     elements.mobileSecondary.hidden = false;
     document.body.classList.remove("no-secondary-navigation");
@@ -229,6 +224,10 @@
     if (!match) return;
 
     state.itemId = match.item.id;
+    if (state.portalId === "gateway" && state.itemId !== "talvaren-founders-hall") {
+      elements.secondaryRail.hidden = true; elements.mobileSecondary.hidden = true;
+      document.body.classList.add("no-secondary-navigation");
+    }
     updateActiveStates();
     await loadItem(match.item);
     if (updateHistory) writeRoute();
@@ -299,13 +298,15 @@
 
   function renderPortalLanding(portal) {
     document.body.classList.add("portal-landing-active");
-    document.body.classList.remove("talvaren-section-active");
-    document.body.classList.remove("talvaren-about-active");
+    document.body.classList.remove("talvaren-section-active","talvaren-about-active");
     elements.content.classList.remove("viewer-stage-active");
-    elements.content.innerHTML = `
-      <section class="portal-landing" aria-label="${portal.label}">
-        <img class="portal-landing-banner" src="images/branding/Talvaren_Banner.PNG" alt="Talvaren Studios — Forging Reality One Tool at a Time">
-      </section>`;
+    const menu = portal.items.filter(item => item.id !== "talvaren-founders-hall").map(item =>
+      '<a class="editorial-collection-link" href="/#portal=' + portal.id + '&amp;section=' + item.id + '" data-nav-target="' + portal.id + ':' + item.id + '">' + item.label + '</a>'
+    ).join("");
+    const archives = portal.id === "archives";
+    const visual = archives ? '<div class="editorial-landing-art"><img src="images/artwork/a-wolter.PNG" alt="Wolter" loading="lazy"><img src="images/artwork/a-t-desert.PNG" alt="Talvaren Desert" loading="lazy"><img src="images/artwork/a-sisters.PNG" alt="The Sisters" loading="lazy"></div>' : '';
+    const intro = archives ? 'Original stories, framed artwork, and preserved folklore from Talvaren.' : portal.id === "gateway" ? 'Watch the films, or prepare to enter Talvaren.' : 'Meet the studio and its community.';
+    elements.content.innerHTML = '<section class="editorial-portal"><p class="editorial-kicker">Talvaren Studios</p><h1>' + portal.label + '</h1><p>' + intro + '</p><nav class="editorial-collection-nav" aria-label="' + portal.label + ' sections">' + menu + '</nav>' + visual + '</section>';
     delete elements.content.dataset.currentItem;
   }
 
@@ -316,10 +317,16 @@
   }
 
   function updateActiveStates() {
+    const destination = state.portalId === "talvaren" ? (state.itemId ? "world" : "about") : state.portalId === "archives" ? "archives" : state.itemId === "talvaren-media" ? "media" : state.itemId === "talvaren-enter" ? "play" : "";
     document.querySelectorAll("[data-portal]").forEach(control => {
       const active = control.dataset.portal === state.portalId;
       control.classList.toggle("active", active);
       control.setAttribute("aria-current", active ? "page" : "false");
+    });
+    document.querySelectorAll("[data-destination]").forEach(control => {
+      const active = control.dataset.destination === destination;
+      control.classList.toggle("active", active);
+      if(active) control.setAttribute("aria-current","page"); else control.removeAttribute("aria-current");
     });
     document.querySelectorAll("[data-nav-item]").forEach(control => {
       const active = control.dataset.navItem === state.itemId;

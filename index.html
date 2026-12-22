@@ -35,6 +35,7 @@
 <link href="css/responsive.css?v=20260814-1" rel="stylesheet"/>
 <link href="css/pages/archives.css" rel="stylesheet"/>
 <link href="css/pages/enter-talvaren.css?v=20261110-2" rel="stylesheet"/>
+<link href="css/editorial.css?v=20261222-1" rel="stylesheet"/>
 <meta content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" name="robots"/>
 <meta content="Talvaren Studios" property="og:site_name"/>
 <meta content="en_US" property="og:locale"/>
@@ -49,18 +50,17 @@
 <link href="https://img.youtube.com" rel="preconnect"/>
 <script type="application/ld+json">[{"@context":"https://schema.org","@type":"Organization","@id":"https://talvarenstudios.com/#organization","name":"Talvaren Studios","url":"https://talvarenstudios.com/","logo":"https://talvarenstudios.com/images/branding/Logo-min.PNG","description":"Talvaren Studios is an independent game studio and the home of Talvaren, a fantasy MMORPG currently in development."},{"@context":"https://schema.org","@type":"WebSite","@id":"https://talvarenstudios.com/#website","url":"https://talvarenstudios.com/","name":"Talvaren Studios","publisher":{"@id":"https://talvarenstudios.com/#organization"},"inLanguage":"en-US"},{"@context":"https://schema.org","@type":"VideoGame","name":"Talvaren","url":"https://talvarenstudios.com/talvaren.html","description":"Discover Talvaren, an evolving fantasy MMORPG built around character choice, exploration, established lore, and rewards for long-term player loyalty.","genre":["MMORPG","Fantasy role-playing game"],"publisher":{"@id":"https://talvarenstudios.com/#organization"},"gamePlatform":"PC"},{"@context":"https://schema.org","@type":"CollectionPage","name":"Fantastical Archives","url":"https://talvarenstudios.com/archives.html","description":"Enter the Fantastical Archives for original fantasy stories, character artwork, historical folklore, worldbuilding, and preserved creative works.","isPartOf":{"@id":"https://talvarenstudios.com/#website"}}]</script>
 </head>
-<body class="shell-loading no-secondary-navigation">
+<body class="shell-loading no-secondary-navigation editorial-site">
 <a class="skip-link" href="#contentStage">Skip to content</a>
 <div aria-hidden="true" class="site-wallpaper"></div>
 <div class="site-shell">
-<aside aria-label="Primary portals" class="primary-rail">
-<nav aria-label="Primary portals" class="primary-nav" id="primaryNavigation">
-<a aria-label="Talvaren" class="primary-nav-button" data-portal="talvaren" href="talvaren.html"><span class="primary-nav-label">Talvaren</span></a>
-<a aria-label="Gateway" class="primary-nav-button" data-portal="gateway" href="#portal=gateway"><span class="primary-nav-label">Gateway</span></a>
-<a aria-label="Fantastical Archives" class="primary-nav-button" data-portal="archives" href="archives.html"><span class="primary-nav-label">Archives</span></a>
-<a aria-label="Community" class="primary-nav-button" data-portal="community" href="#portal=community"><span class="primary-nav-label">Community</span></a>
-</nav>
-</aside>
+<header class="primary-rail"><a class="editorial-brand" href="/" aria-label="Talvaren Studios home"><img src="images/branding/talvaren-beacon.webp" alt="Talvaren" width="624" height="208"></a>
+<nav aria-label="Main navigation" class="primary-nav" id="primaryNavigation"><a class="primary-nav-button" data-destination="about" href="talvaren.html" data-portal="talvaren"><span class="primary-nav-label">About Talvaren</span></a>
+<a class="primary-nav-button" data-destination="world" href="/#portal=talvaren&amp;section=talvaren-places" data-nav-target="talvaren:talvaren-places"><span class="primary-nav-label">World</span></a>
+<a class="primary-nav-button" data-destination="media" href="/#portal=gateway&amp;section=talvaren-media" data-nav-target="gateway:talvaren-media"><span class="primary-nav-label">Media</span></a>
+<a class="primary-nav-button" data-destination="archives" href="archives.html" data-portal="archives"><span class="primary-nav-label">Archives</span></a>
+<a class="primary-nav-button" data-destination="play" href="/#portal=gateway&amp;section=talvaren-enter" data-nav-target="gateway:talvaren-enter"><span class="primary-nav-label">Play</span></a></nav>
+</header>
 <aside aria-label="Current portal" class="secondary-rail" hidden>
 <header class="secondary-rail-header">
 <p class="secondary-rail-eyebrow">Talvaren Studios</p>
@@ -72,22 +72,16 @@
 <main aria-live="polite" class="site-main" id="contentStage" tabindex="-1">
 <section class="site-view">
 <div class="site-view-inner" id="dynamicContent">
-<section aria-labelledby="homeIdentityTitle" class="home-introduction">
-<div class="home-identity">
-<h1 id="homeIdentityTitle">
-<span class="home-studio-name"><img class="home-beacon-wordmark" src="images/branding/talvaren-beacon.webp" alt="Talvaren" width="624" height="208" fetchpriority="high"/> Studios<sup aria-label="trademark" class="home-trademark">™</sup></span>
-<span class="home-studio-type">Independent Game Studio</span>
-<span aria-hidden="true" class="home-title-divider"></span>
-<span class="home-home-of">Home of</span>
-<span class="home-game-title">Talvaren</span>
-<span class="home-game-status">A fantasy MMORPG currently in development</span>
-</h1>
-</div>
-<p class="home-invitation">Explore the evolving world of Talvaren. Discover its history, peoples, playable classes, and archives.</p>
-</section>
+<section aria-labelledby="homeIdentityTitle" class="editorial-home">
+<section class="editorial-hero"><div class="editorial-hero-copy"><p class="editorial-kicker">An original fantasy MMORPG in development</p><h1 id="homeIdentityTitle">A world worth wandering.</h1><p>Explore the lands, peoples and stories of Talvaren.</p><div class="editorial-hero-actions"><a class="editorial-action" href="talvaren.html" data-portal="talvaren">Discover Talvaren</a><a class="editorial-action secondary" href="/#portal=gateway&amp;section=talvaren-media" data-nav-target="gateway:talvaren-media">Watch the films</a></div><a class="editorial-demo" href="html/talvaren/download-install.html">Download the free Windows demo</a></div></section>
+<section class="editorial-section editorial-films" aria-labelledby="latest-title"><div class="editorial-section-heading"><div><p class="editorial-kicker">The latest from Talvaren</p><h2 id="latest-title">See a world coming to life.</h2></div><a class="editorial-text-link" href="/#portal=gateway&amp;section=talvaren-media" data-nav-target="gateway:talvaren-media">All films and screenshots</a></div><div class="editorial-film-grid">
+<a class="editorial-film" href="/watch/vinestrum/"><img src="images/talvaren/vinestrum-thumbnail.jpg" alt="" width="640" height="360" loading="lazy" decoding="async"><span class="editorial-film-title">Vinestrum</span><span class="editorial-film-caption">Two moons over the Fey city.</span></a><a class="editorial-film" href="/watch/cindevale/"><img src="images/talvaren/cindevale-thumbnail.jpg" alt="" width="640" height="360" loading="lazy" decoding="async"><span class="editorial-film-title">Cindevale</span><span class="editorial-film-caption">The storm beacon and coastal lighthouses.</span></a><a class="editorial-film" href="/watch/avenneris/"><img src="images/talvaren/avenneris-thumbnail.jpg" alt="" width="640" height="360" loading="lazy" decoding="async"><span class="editorial-film-title">Avenneris</span><span class="editorial-film-caption">From clock square to the island harbor.</span></a></div></section>
+<section class="editorial-about" aria-labelledby="about-teaser-title"><div class="editorial-about-inner"><p class="editorial-kicker">About Talvaren</p><h2 id="about-teaser-title">Why this world exists.</h2><p>Talvaren is being built for players who want their choices, preparation, discoveries and companions to matter. Discover the ideas and the creator's story behind the game.</p><a class="editorial-text-link" href="talvaren.html" data-portal="talvaren">Read About Talvaren</a><nav aria-label="Explore the game" class="editorial-inline-links"><a href="/#portal=talvaren&amp;section=talvaren-places" data-nav-target="talvaren:talvaren-places">Cities &amp; places</a><a href="/#portal=talvaren&amp;section=talvaren-history" data-nav-target="talvaren:talvaren-history">History</a><a href="/#portal=talvaren&amp;section=talvaren-classes" data-nav-target="talvaren:talvaren-classes">Classes &amp; peoples</a></nav></div></section>
+<section class="editorial-archives" aria-labelledby="archive-teaser-title"><div class="editorial-archive-inner"><div><p class="editorial-kicker">The Fantastical Archives</p><h2 id="archive-teaser-title">Every place has a story.</h2><p>The people who lived here, the worlds they remember, and the mysteries they left behind.</p><nav aria-label="Archive collections" class="editorial-archive-links"><a href="/#portal=archives&amp;section=archives-stories" data-nav-target="archives:archives-stories">Short stories</a><a href="/#portal=archives&amp;section=archives-artwork" data-nav-target="archives:archives-artwork">Artwork</a><a href="/#portal=archives&amp;section=archives-breadcrumbs" data-nav-target="archives:archives-breadcrumbs">Historical Breadcrumbs</a></nav></div><div class="editorial-gallery"><a href="/#portal=archives&amp;section=archives-artwork" data-nav-target="archives:archives-artwork"><img src="images/artwork/a-wolter.PNG" alt="Wolter" loading="lazy" decoding="async"><span>Wolter</span></a><a href="/#portal=archives&amp;section=archives-artwork" data-nav-target="archives:archives-artwork"><img src="images/artwork/a-t-desert.PNG" alt="Talvaren Desert" loading="lazy" decoding="async"><span>Talvaren Desert</span></a><a href="/#portal=archives&amp;section=archives-artwork" data-nav-target="archives:archives-artwork"><img src="images/artwork/a-sisters.PNG" alt="The Sisters" loading="lazy" decoding="async"><span>The Sisters</span></a></div></div></section></section>
 </div>
 </section>
 </main>
+<footer class="editorial-footer"><div class="editorial-footer-inner"><a class="editorial-footer-brand" href="/">Talvaren Studios</a><div><h2>Explore</h2><a href="talvaren.html" data-portal="talvaren">About Talvaren</a><a href="/#portal=talvaren&amp;section=talvaren-places" data-nav-target="talvaren:talvaren-places">World</a><a href="/#portal=gateway&amp;section=talvaren-media" data-nav-target="gateway:talvaren-media">Media</a><a href="archives.html" data-portal="archives">Archives</a></div><div><h2>Play</h2><a href="html/talvaren/download-install.html">Download &amp; Install</a><a href="html/talvaren/player-information.html">System requirements &amp; player information</a><a href="html/talvaren/controls.html">Controls &amp; settings</a><a href="/#portal=gateway&amp;section=talvaren-enter" data-nav-target="gateway:talvaren-enter">Launch &amp; access</a></div><div><h2>Studio &amp; community</h2><a href="/#portal=community&amp;section=community-friends" data-nav-target="community:community-friends">Friends of Talvaren</a><a href="/#portal=community&amp;section=community-portfolio" data-nav-target="community:community-portfolio">Technical portfolio</a><a href="/#portal=community&amp;section=community-feedback" data-nav-target="community:community-feedback">Feedback &amp; support</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms &amp; rules</a></div></div><p class="editorial-copyright">© <span data-current-year>2026</span> Talvaren Studios. Independent game studio.</p></footer>
 <button class="return-to-top" id="returnToTop" type="button" hidden>Return to top</button>
 <nav aria-label="Current portal sections" class="mobile-secondary-nav" id="mobileSecondaryNavigation" hidden></nav>
 <nav aria-label="Primary portals" class="mobile-primary-nav" id="mobilePrimaryNavigation">
@@ -101,8 +95,8 @@
 <script defer src="js/components/video-actions.js?v=2"></script>
 <script defer="" src="js/components/modal-viewer.js?v=20261203-2"></script>
 <script defer src="js/pages/enter-talvaren.js?v=20261110-1"></script>
-<script defer="" src="js/navigation.js?v=20260821-3"></script>
-<noscript><div class="noscript-message">Interactive section navigation and archive viewers require JavaScript. The primary portal links remain available.</div></noscript>
+<script defer="" src="js/navigation.js?v=20261222-1"></script>
+<noscript><div class="noscript-message">Interactive archive viewers need JavaScript. The main site, direct film links and Windows demo remain available.</div></noscript>
 </body>
 </html>
 
