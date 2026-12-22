@@ -183,6 +183,8 @@
         elements.secondaryRail.hidden = true; elements.mobileSecondary.hidden = true;
         document.body.classList.add("no-secondary-navigation");
       }
+      elements.stage?.focus({ preventScroll: true });
+      window.scrollTo({ top: 0, behavior: "instant" });
       setMetadata("");
     }
     if (updateHistory) writeRoute();
@@ -256,7 +258,7 @@
       bindContentActions();
       announceContentLoaded(item.id);
       elements.stage?.focus({ preventScroll: true });
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      window.scrollTo({ top: 0, behavior: "instant" });
       setMetadata(item.id);
     } catch (error) {
       console.error(error);
@@ -282,7 +284,7 @@
       bindContentActions();
       announceContentLoaded(landing.id);
       elements.stage?.focus({ preventScroll: true });
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      window.scrollTo({ top: 0, behavior: "instant" });
       setMetadata(landing.id, false);
     } catch (error) {
       console.error(error);
