@@ -153,5 +153,15 @@
     "title": "The Writ",
     "src": "images/artwork/a-writ.PNG",
     "originalFilename": "a-writ.PNG"
+  },
+  {
+    "title": "Vallinoraxistup — The Last Sovereign",
+    "src": "images/artwork/a-vallinoraxistup-dragon.PNG",
+    "originalFilename": "a-vallinoraxistup-dragon.PNG"
+  },
+  {
+    "title": "Vallinoraxistup — Mortal Aspect",
+    "src": "images/artwork/a-vallinoraxistup-mortal.PNG",
+    "originalFilename": "a-vallinoraxistup-mortal.PNG"
   }
 ]
