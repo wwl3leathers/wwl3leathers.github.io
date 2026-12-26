@@ -36,14 +36,16 @@
 
   function trackPage(route) {
     currentPage = makePage(route);
-    if (!started || choice !== "allow" || currentPage.page_location === lastPage) return;
+    if (choice !== "allow") return;
+    if (!started) { start(); return; }
+    if (currentPage.page_location === lastPage) return;
     lastPage = currentPage.page_location;
     window.gtag("set", { page_location: currentPage.page_location, page_title: currentPage.page_title });
     window.gtag("event", "page_view", currentPage);
   }
 
   function start() {
-    if (started || choice !== "allow" || !supported) return;
+    if (started || choice !== "allow" || !supported || !currentPage) return;
     window["ga-disable-" + id] = false;
     window.dataLayer = window.dataLayer || [];
     window.gtag = function () { window.dataLayer.push(arguments); };
@@ -55,17 +57,16 @@
     });
     window.gtag("js", new Date());
     window.gtag("config", id, {
-      send_page_view: false,
+      send_page_view: true,
       allow_google_signals: false,
       allow_ad_personalization_signals: false,
-      page_location: (currentPage || makePage()).page_location,
-      page_referrer: cleanUrl(document.referrer)
+      page_location: currentPage.page_location,
+      page_title: currentPage.page_title,
+      page_referrer: currentPage.page_referrer
     });
     started = true;
-    if (currentPage) {
-      lastPage = currentPage.page_location;
-      window.gtag("event", "page_view", currentPage);
-    }
+    // Google emits the first page view on config; only subsequent route changes are manual.
+    lastPage = currentPage.page_location;
     const script = document.createElement("script");
     script.async = true;
     script.src = "https://www.googletagmanager.com/gtag/js?id=" + id;
@@ -99,8 +100,7 @@
       window["ga-disable-" + id] = false;
       if (started) {
         window.gtag("consent", "update", { analytics_storage: "granted" });
-        lastPage = "";
-        if (currentPage) {
+        if (currentPage && currentPage.page_location !== lastPage) {
           lastPage = currentPage.page_location;
           window.gtag("event", "page_view", currentPage);
         }
