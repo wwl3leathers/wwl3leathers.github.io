@@ -83,6 +83,7 @@
     if (typeof navigator.share === "function") {
       try {
         await navigator.share(data);
+        window.TalvarenAnalytics?.event("share", { media_title: data.title, media_kind: "video", method: "native_share" });
         return;
       } catch (error) {
         if (error?.name === "AbortError") return;
@@ -90,6 +91,7 @@
     }
     try {
       await navigator.clipboard.writeText(data.url);
+      window.TalvarenAnalytics?.event("share", { media_title: data.title, media_kind: "video", method: "copy_link" });
       status(link, "Link copied.");
     } catch {
       window.prompt("Copy this video link:", data.url);

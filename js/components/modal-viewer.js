@@ -109,6 +109,7 @@
     </div>` : "";
     stage.innerHTML = "<section class=\"viewer-stage" + (item.watch ? " viewer-stage--watch" : "") + "\" aria-label=\"" + escapeAttribute(item.title) + "\">" + viewerBody + videoToolbar + "</section>";
     if (item.watch) document.dispatchEvent(new Event("talvaren:videoopened"));
+    window.TalvarenAnalytics?.event(item.type === "image" ? "image_open" : "video_open", { media_title: item.title, media_kind: item.type === "image" ? "image" : "video" });
     stage.classList.add("viewer-stage-active");
     document.body.classList.remove("portal-landing-active", "talvaren-section-active");
     document.querySelector("#contentStage")?.focus({ preventScroll: true });

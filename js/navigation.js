@@ -357,6 +357,7 @@
       : requestedPortal;
     if (!portal) {
       clearNavigation();
+      window.TalvarenAnalytics?.page({ portalId: "", itemId: "" });
       return;
     }
     if (requestedItem) {
@@ -364,6 +365,7 @@
     } else {
       await openPortal(portal.id, false);
     }
+    window.TalvarenAnalytics?.page({ portalId: state.portalId, itemId: state.itemId });
   }
 
   function clearNavigation() {
@@ -398,6 +400,7 @@
     if (state.portalId) params.set("portal", state.portalId);
     if (state.itemId) params.set("section", state.itemId);
     history.pushState({}, "", params.toString() ? `#${params.toString()}` : location.pathname);
+    window.TalvarenAnalytics?.page({ portalId: state.portalId, itemId: state.itemId });
   }
 
   function announceContentLoaded(itemId) {

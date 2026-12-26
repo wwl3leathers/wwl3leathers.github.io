@@ -222,10 +222,12 @@
         try {
           if (navigator.share) {
             await navigator.share(shareData);
+            window.TalvarenAnalytics?.event("share", { media_title: shareData.title, media_kind: "page", method: "native_share" });
             return;
           }
 
           await navigator.clipboard.writeText(shareData.url);
+          window.TalvarenAnalytics?.event("share", { media_title: shareData.title, media_kind: "page", method: "copy_link" });
           button.textContent = "Link Copied";
           window.clearTimeout(resetLabelTimer);
           resetLabelTimer = window.setTimeout(() => { button.textContent = label; }, 1600);

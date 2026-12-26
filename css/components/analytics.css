@@ -1,0 +1,25 @@
+.talvaren-analytics-notice {
+  position: fixed;
+  z-index: 9000;
+  inset: auto auto max(0.8rem, env(safe-area-inset-bottom)) max(0.8rem, env(safe-area-inset-left));
+  width: min(24rem, calc(100vw - 1.6rem));
+  box-sizing: border-box;
+  padding: 0.8rem 1rem;
+  border: 1px solid #b98e49;
+  border-radius: 0.55rem;
+  box-shadow: 0 3px 14px #0008;
+  background: #251d14;
+  color: #f6e6c7;
+  font: 0.94rem/1.4 system-ui, sans-serif;
+}
+.talvaren-analytics-notice strong { display: block; color: #f3cc80; }
+.talvaren-analytics-notice p { margin: 0.35rem 0 0.65rem; }
+.talvaren-analytics-notice a { color: #ffe3a6; text-decoration: underline; }
+.talvaren-analytics-notice > div { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.talvaren-analytics-notice button {
+  flex: 1 1 8rem; min-height: 44px; padding: 0.45rem 0.6rem;
+  font: inherit; font-weight: 600; border-radius: 0.3rem;
+  border: 1px solid #e3b663; background: #392913; color: #ffe3a6;
+  cursor: pointer;
+}
+.talvaren-analytics-notice button:focus-visible, .talvaren-analytics-notice a:focus-visible { outline: 2px solid #fff3d3; outline-offset: 3px; }
